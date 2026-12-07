@@ -8,6 +8,15 @@ from nltk.stem.porter import PorterStemmer
 ps = PorterStemmer()
 
 
+@st.cache_resource
+def download_nltk_data():
+    for resource in ("punkt", "punkt_tab", "stopwords"):
+        nltk.download(resource, quiet=True)
+
+
+download_nltk_data()
+
+
 def transform_text(text):
     text = text.lower()
     text = nltk.word_tokenize(text)
